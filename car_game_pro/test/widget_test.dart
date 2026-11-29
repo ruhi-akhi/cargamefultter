@@ -58,10 +58,13 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const CarGameApp());
-    await tester.tap(find.byKey(const ValueKey('start-game')));
-    await tester.pump();
+    final startGameButton = find.byKey(const ValueKey('start-game'));
+    await tester.ensureVisible(startGameButton);
+    await tester.tap(startGameButton);
+    await tester.pump(const Duration(milliseconds: 350));
 
     expect(tester.takeException(), isNull);
+    expect(find.text('SCORE'), findsOneWidget);
     expect(find.byKey(const ValueKey('move-left')), findsOneWidget);
     expect(find.byKey(const ValueKey('move-right')), findsOneWidget);
   });
